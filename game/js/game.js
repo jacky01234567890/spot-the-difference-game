@@ -261,7 +261,7 @@
     button(958, 614, 92, 46, paused ? '▶ Play' : '❚❚ Pause', () => { paused = !paused; Snd.click(); }, { size: 15.5 });
     button(1060, 614, 92, 46, '↻ Restart', () => { startLevel(levelIdx, true); score -= levelScore; levelScore = 0; Snd.click(); }, { size: 15.5 });
     button(1162, 614, 92, 46, '☰ Levels', () => { mode = 'menu'; Snd.click(); }, { size: 15.5 });
-    A.text(c, 'Click either picture · H hint · P pause · R restart · M mute · Arrows + Enter for keyboard play', 640, 690, 14, 'rgba(253,243,221,0.55)', 'center', 600, 'Verdana, sans-serif');
+    A.text(c, 'Click either picture · H hint · P pause · R restart · F fullscreen · M mute · Arrows + Enter for keyboard play', 640, 690, 14, 'rgba(253,243,221,0.55)', 'center', 600, 'Verdana, sans-serif');
   }
 
   function overlayCard(w, h) {
@@ -448,6 +448,12 @@
   window.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     if (k === 'm') { say(Snd.toggle() ? 'Sound off.' : 'Sound on.'); return; }
+    if (k === 'f') {
+      // Fullscreen helps when hunting the smallest details.
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      return;
+    }
     if (mode === 'menu') {
       const n = parseInt(k, 10);
       if (n >= 1 && n <= LEVELS.length && n <= save.unlocked) { Snd.unlock(); startLevel(n - 1); }
