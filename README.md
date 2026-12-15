@@ -33,7 +33,8 @@ details have quietly changed. Find them all before the light runs out.
   speedy play earns all three), levels unlock in order, and stars and best
   score persist in `localStorage`.
 - **Keyboard** — arrow keys move a golden reticle, **Tab** switches panel,
-  **Enter** picks, **P** pauses, **R** restarts, **M** mutes.
+  **Enter** picks, **P** pauses, **R** restarts, **F** toggles fullscreen
+  (handy for the smallest details), **M** mutes.
 
 ## The six pictures
 
